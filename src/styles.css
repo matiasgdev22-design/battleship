@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #e8edf7;
+  background: #101722;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #1d3448 0%, transparent 55%), #101722;
+}
+
+.header {
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.eyebrow,
+.board-label,
+footer {
+  color: #56c5d0;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 12px 0 5px;
+  font-size: clamp(38px, 7vw, 68px);
+  letter-spacing: 5px;
+}
+
+h1 span {
+  color: #56c5d0;
+}
+
+.subtitle {
+  color: #91a0b4;
+  font-size: 14px;
+}
+
+main {
+  width: min(100% - 32px, 1000px);
+  margin: 0 auto;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  padding: 16px 20px;
+  border: 1px solid #2b4054;
+  border-radius: 12px;
+  background: #192536;
+}
+
+#status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.new-game-button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #56c5d0;
+  color: #101722;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.new-game-button:hover {
+  background: #80e0e7;
+  transform: translateY(-2px);
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px;
+}
+
+.board-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.board-label {
+  margin: 0 0 5px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.board-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.player-tag,
+.enemy-tag {
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.player-tag {
+  background: #214c50;
+  color: #72dce0;
+}
+
+.enemy-tag {
+  background: #49303b;
+  color: #ff9eac;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid #344b60;
+  border-radius: 9px;
+  background: #1a2a3a;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #354c61;
+  border-radius: 3px;
+  background: #23394c;
+  color: #fff;
+  font-size: clamp(9px, 1.8vw, 16px);
+  display: grid;
+  place-items: center;
+}
+
+.cell.ship {
+  background: #497d83;
+  border-color: #68a9ae;
+}
+
+.cell.hit {
+  background: #a74450;
+  border-color: #e76b79;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cell.miss {
+  background: #172534;
+  color: #7e9bb2;
+}
+
+.cell.target {
+  cursor: crosshair;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.cell.target:hover {
+  background: #347b85;
+  border-color: #75e3eb;
+}
+
+.cell:disabled {
+  opacity: 1;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 35px 0 15px;
+  color: #aab8c8;
+  font-size: 12px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-box {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.ship-legend {
+  background: #497d83;
+}
+
+.hit-legend {
+  background: #a74450;
+}
+
+.miss-legend {
+  background: #172534;
+  border: 1px solid #536a7e;
+}
+
+.instructions {
+  text-align: center;
+  color: #8192a7;
+  font-size: 12px;
+  margin: 25px 0 50px;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #243648;
+  font-size: 9px;
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding-top: 35px;
+  }
+
+  .boards {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    max-width: 440px;
+    margin: auto;
+  }
+
+  .game-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .new-game-button {
+    width: 100%;
+  }
+
+  .board-heading h2 {
+    font-size: 19px;
+  }
+
+  .legend {
+    gap: 14px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.setup {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  padding: 25px;
+  border: 1px solid #2b4054;
+  border-radius: 14px;
+  background: #192536;
+}
+
+.setup-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.setup-heading h2 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.setup-heading > p:last-child {
+  color: #91a0b4;
+  font-size: 13px;
+}
+
+.setup-controls {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fleet-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fleet-item,
+.secondary-button {
+  padding: 12px;
+  border: 1px solid #354c61;
+  border-radius: 7px;
+  background: #23394c;
+  color: #dce7f3;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fleet-item.selected {
+  border-color: #56c5d0;
+  background: #214c50;
+}
+
+.fleet-item.placed {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.secondary-button:hover {
+  border-color: #56c5d0;
+}
+
+.setup-board-wrapper {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.setup-board .cell {
+  cursor: crosshair;
+}
+
+.setup-board .cell.preview {
+  background: #56c5d0;
+  border-color: #a2f4f5;
+}
+
+.setup-status {
+  min-height: 20px;
+  text-align: center;
+  color: #91dce1;
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+#start-battle {
+  width: 100%;
+}
+
+#start-battle:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .setup {
+    padding: 15px;
+  }
+
+  .fleet-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.setup-board .cell.invalid-preview {
+  background: #a74450;
+  border-color: #e76b79;
+}

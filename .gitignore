@@ -1,0 +1,13 @@
+
+# Dependencias
+node_modules/
+
+# Archivos generados por Webpack
+dist/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Configuraciones privadas
+.env
